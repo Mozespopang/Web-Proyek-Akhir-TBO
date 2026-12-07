@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Context-Free Language</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<header class="nav" id="nav"><div class="nav-in">
+  <a class="brand" href="index.html">Mesin Turing</a>
+  <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false"><span></span><span></span></button>
+  <nav aria-label="Utama" class="links" id="links"><a href="index.html">Beranda</a><a href="#pengertian">Pengertian</a><a href="#alasan">Alasan</a><a href="#cara-kerja">Cara Kerja</a><a href="#pda">PDA</a><a href="#contoh">Contoh</a><a href="pemanfaatan.html">Pemanfaatan</a></nav>
+</div></header>
+<main id="top">
+<section class="hero"><div class="wrap hero-grid" id="heroIn">
+  <div>
+    <span class="pill">Teori Bahasa dan Otomata</span>
+    <h1>Context-Free Language</h1>
+    <p class="sub">Bahasa yang dihasilkan oleh grammar bebas konteks dan dikenali oleh Pushdown Automaton.</p>
+    <p class="by">Disusun oleh :<br><b>Mozes Javier Popang (D121251086)</b></p>
+  </div>
+  <svg class="hero-art" viewBox="0 0 360 200" role="img" aria-label="Pohon derivasi string aabb dari grammar S → aSb | ε"><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#90E0EF"/></marker></defs>
+<g stroke="#90E0EF" stroke-width="1.5" fill="none"><path d="M180 26L120 80M180 26L180 80M180 26L240 80M180 80L140 134M180 80L180 134M180 80L220 134M180 134L180 184"/></g>
+<g stroke="#90E0EF" stroke-width="1.5" fill="#03045E"><circle cx="180" cy="26" r="16"/><circle cx="180" cy="80" r="16"/><circle cx="180" cy="134" r="16"/></g>
+<g fill="#00B4D8"><circle cx="120" cy="80" r="16"/><circle cx="240" cy="80" r="16"/><circle cx="140" cy="134" r="16"/><circle cx="220" cy="134" r="16"/><circle cx="180" cy="184" r="14"/></g>
+<g font-family="Inter,sans-serif" font-size="14" text-anchor="middle"><g fill="#CAF0F8"><text x="180" y="31">S</text><text x="180" y="85">S</text><text x="180" y="139">S</text></g><g fill="#03045E"><text x="120" y="85">a</text><text x="240" y="85">b</text><text x="140" y="139">a</text><text x="220" y="139">b</text><text x="180" y="189">ε</text></g></g></svg>
+</div></section>
+<section id="pengertian"><div class="wrap">
+  <div class="side"><span class="badge">Bagian 1</span><h2>Apa itu Context-Free Language?</h2><div class="side-body"><div class="txt"><p>Context-Free Language (CFL) atau bahasa bebas konteks adalah bahasa formal yang dapat didefinisikan oleh Context-Free Grammar (CFG). CFL penting karena mampu menggambarkan struktur bersarang (nested), seperti tanda kurung dalam ekspresi matematika atau blok pernyataan dalam bahasa pemrograman.</p><p>Disebut "bebas konteks" karena aturan produksi mengganti satu simbol nonterminal tanpa melihat simbol di kiri atau kanannya.</p></div><svg class="deco" viewBox="0 0 120 80" aria-hidden="true"><circle cx="60" cy="40" r="36" fill="#CAF0F8" stroke="#0077B6"/><circle cx="60" cy="40" r="24" fill="#90E0EF" stroke="#0077B6"/><circle cx="60" cy="40" r="12" fill="#00B4D8" stroke="#03045E"/></svg></div></div>
+  <div class="cards"><article class="card wide reveal"><span class="tag">Istilah</span><h3>Tiga istilah yang sering tertukar</h3><div class="mini"><div><b>CFG</b>Aturan pembentuk bahasa.</div><div><b>CFL</b>Kumpulan string yang dibentuk aturan itu.</div><div><b>PDA</b>Mesin yang dapat mengenali CFL.</div></div></article>
+<article class="card wide reveal"><span class="tag">Hierarki Chomsky</span><h3>CFL berada pada Type 2</h3><p>Hierarki Chomsky mengelompokkan bahasa berdasarkan bentuk aturan grammar dan mesin yang mengenalinya.</p><div class="scrollx"><table class="cmp"><thead><tr><th>Tipe</th><th>Kelas bahasa</th><th>Grammar</th><th>Mesin</th></tr></thead><tbody><tr><td>Type 3</td><td>Regular Language</td><td>Regular Grammar</td><td>Finite Automaton (DFA/NFA)</td></tr><tr class="me"><td>Type 2</td><td>Context-Free Language</td><td>Context-Free Grammar</td><td>Pushdown Automaton (PDA)</td></tr><tr><td>Type 1</td><td>Context-Sensitive Language</td><td>Context-Sensitive Grammar</td><td>Linear Bounded Automaton</td></tr><tr><td>Type 0</td><td>Recursively Enumerable Language</td><td>Unrestricted Grammar</td><td>Turing Machine</td></tr></tbody></table></div></article>
+<article class="card wide hl reveal"><span class="tag">Inklusi</span><h3>Setiap kelas berada di dalam kelas yang lebih luas</h3><code class="fx">Regular ⊊ Context-Free ⊊ Context-Sensitive ⊊ Recursively Enumerable</code><p>Setiap bahasa regular adalah context-free, tetapi tidak sebaliknya. Aturan CFG berbentuk <b>A → γ</b>: sisi kiri harus tepat satu nonterminal, sedangkan γ adalah rangkaian terminal dan/atau nonterminal (boleh ε). Itulah ciri Type 2.</p></article>
+</div>
+</div></section>
+<section id="alasan"><div class="wrap">
+  <div class="side"><span class="badge">Bagian 2</span><h2>Mengapa Context-Free Language diperlukan?</h2><div class="side-body"><div class="txt"><p>Finite Automaton cocok untuk pola sederhana, tetapi tidak bisa mengingat hubungan antarbagian input yang berjauhan. Contohnya bahasa <b>L = { aⁿbⁿ | n ≥ 0 }</b>: jumlah a dan b harus sama, dengan semua a muncul sebelum b.</p></div><svg class="deco" viewBox="0 0 120 80" aria-hidden="true"><rect x="6" y="16" width="108" height="48" rx="12" fill="#CAF0F8" stroke="#0077B6"/><text x="60" y="48" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="22" fill="#03045E">aⁿbⁿ</text></svg></div></div>
+  <div class="cards"><article class="card  reveal"><span class="tag">Masalah</span><h3>Keterbatasan Finite Automaton</h3><p>Finite Automaton hanya punya sejumlah state terbatas dan tanpa memori tambahan, sehingga tidak bisa menyimpan hitungan yang terus bertambah.</p></article>
+<article class="card  reveal"><span class="tag">Solusi</span><h3>Struktur bersarang butuh stack</h3><p>Tanda kurung pada ((a+b) × (c+d)) harus ditutup sesuai urutan pembukaannya. Stack dengan prinsip LIFO (Last In, First Out) cocok untuk mengingat kurung yang belum berpasangan.</p></article>
+<article class="card wide hl reveal"><span class="tag">Contoh</span><h3>Anggota bahasa aⁿbⁿ</h3><p><b>Anggota:</b> ε, ab, aabb, aaabbb.<br><b>Bukan anggota:</b> aab, abb, abab, aabbb.</p></article>
+</div>
+</div></section>
+<section id="cara-kerja"><div class="wrap">
+  <div class="side"><span class="badge">Bagian 3</span><h2>Bagaimana Context-Free Grammar bekerja?</h2><div class="side-body"><div class="txt"><p>CFG adalah sistem aturan produksi untuk membentuk string dalam suatu bahasa. Secara formal CFG terdiri atas empat komponen: <b>G = (V, Σ, P, S)</b>.</p></div><svg class="deco" viewBox="0 0 120 80" aria-hidden="true"><g stroke="#0077B6" fill="none"><path d="M60 14L30 44M60 14L60 44M60 14L90 44M60 44L60 70"/></g><g fill="#CAF0F8" stroke="#0077B6"><circle cx="60" cy="14" r="9"/><circle cx="60" cy="44" r="9"/></g><g fill="#00B4D8"><circle cx="30" cy="44" r="9"/><circle cx="90" cy="44" r="9"/><circle cx="60" cy="70" r="8"/></g><g font-family="Inter,sans-serif" font-size="10" text-anchor="middle" fill="#03045E"><text x="60" y="17">S</text><text x="60" y="47">S</text><text x="30" y="47">a</text><text x="90" y="47">b</text><text x="60" y="73">ε</text></g></svg></div></div>
+  <div class="cards"><article class="card wide reveal"><span class="tag">Komponen</span><h3>Empat bagian CFG</h3><div class="mini"><div><b>V</b>Himpunan nonterminal, mis. {S}</div><div><b>Σ</b>Himpunan terminal, mis. {a, b}</div><div><b>P</b>Aturan produksi, mis. S → aSb | ε</div><div><b>S</b>Simbol awal derivasi</div></div></article>
+<article class="card  reveal"><span class="tag">Contoh grammar</span><h3>Grammar untuk aⁿbⁿ</h3><code class="fx">S → aSb<br>S → ε</code><p>Aturan pertama menambah satu a di kiri dan satu b di kanan, aturan kedua menghentikan proses dengan ε. Jadi jumlah a dan b selalu sama.</p></article>
+<article class="card  reveal"><span class="tag">Derivasi</span><h3>Menurunkan string aabb</h3><code class="fx">S ⇒ aSb ⇒ aaSbb ⇒ aabb</code><p>Derivasi adalah proses menerapkan aturan hingga hanya terminal tersisa. Pada <i>leftmost derivation</i> nonterminal paling kiri diganti lebih dulu, pada <i>rightmost</i> yang paling kanan.</p></article>
+</div>
+</div></section>
+<section id="pda"><div class="wrap">
+  <div class="side"><span class="badge">Bagian 4</span><h2>Mesin pengenal: Pushdown Automaton (PDA)</h2><div class="side-body"><div class="txt"><p>PDA adalah model komputasi untuk mengenali Context-Free Language. Ia seperti Finite Automaton yang diberi satu memori tambahan, yaitu <b>stack</b>, sehingga mampu mencatat dan mencocokkan simbol.</p></div><svg class="deco" viewBox="0 0 120 80" aria-hidden="true"><defs><marker id="m4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0077B6"/></marker></defs><g stroke="#0077B6"><rect x="30" y="8" width="44" height="20" fill="#CAF0F8"/><rect x="30" y="28" width="44" height="20" fill="#90E0EF"/><rect x="30" y="48" width="44" height="20" fill="#00B4D8"/></g><path d="M98 6V34" stroke="#0077B6" stroke-width="1.5" marker-end="url(#m4)"/><text x="98" y="52" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#03045E">push</text></svg></div></div>
+  <div class="cards"><article class="card  reveal"><span class="tag">Apa itu PDA?</span><h3>Mesin dengan state, transisi, dan stack</h3><p>Secara formal <b>M = (Q, Σ, Γ, δ, q₀, Z₀, F)</b>: state, alfabet input, alfabet stack, fungsi transisi, state awal, penanda dasar stack, dan state akhir.</p></article>
+<article class="card  reveal"><span class="tag">Apa itu stack?</span><h3>Struktur data LIFO</h3><p>Elemen terakhir yang masuk menjadi yang pertama keluar. <b>Push</b> memasukkan simbol ke stack, <b>pop</b> mengeluarkan simbol teratas.</p></article>
+<article class="card wide reveal"><span class="tag">Bagaimana?</span><h3>Cara kerja PDA</h3><ol><li>Membaca simbol input dari kiri ke kanan.</li><li>Memilih transisi berdasarkan state, simbol input, dan simbol teratas stack.</li><li>Melakukan push, pop, atau membiarkan stack.</li><li>Setelah input habis, penerimaan ditentukan oleh final state atau stack kosong.</li></ol></article>
+<article class="card wide hl reveal"><span class="tag">Simulasi</span><h3>PDA mengenali aaabbb</h3><p>Setiap a di-push sebagai A, setiap b mem-pop satu A. String diterima jika input habis dan semua A sudah dicocokkan.</p><div class="scrollx"><table class="cmp"><thead><tr><th>Input</th><th>Operasi</th><th>Isi stack</th></tr></thead><tbody><tr><td>a</td><td>Push A</td><td>A</td></tr><tr><td>a</td><td>Push A</td><td>A A</td></tr><tr><td>a</td><td>Push A</td><td>A A A</td></tr><tr><td>b</td><td>Pop A</td><td>A A</td></tr><tr><td>b</td><td>Pop A</td><td>A</td></tr><tr><td>b</td><td>Pop A</td><td>kosong</td></tr></tbody></table></div></article>
+<article class="card wide reveal"><span class="tag">Perbandingan</span><h3>Finite Automaton vs PDA</h3><div class="scrollx"><table class="cmp"><thead><tr><th>Aspek</th><th>Finite Automaton</th><th>PDA</th></tr></thead><tbody><tr><td>Memori</td><td>Hanya state</td><td>State dan stack</td></tr><tr><td>Bahasa</td><td>Regular</td><td>Context-free</td></tr><tr><td>Cocok untuk</td><td>Pola dengan memori terbatas</td><td>Pola bertingkat dan pencocokan simbol</td></tr><tr><td>Contoh</td><td>Urutan 0 dan 1</td><td>Tanda kurung bersarang, aⁿbⁿ</td></tr></tbody></table></div></article>
+</div>
+</div></section>
+<section id="contoh"><div class="wrap">
+  <div class="side"><span class="badge">Bagian 5</span><h2>Contoh penerapan Context-Free Language</h2><div class="side-body"><div class="txt"><p>CFL muncul setiap kali data atau kode memiliki struktur bersarang yang harus diperiksa atau diuraikan.</p></div><svg class="deco" viewBox="0 0 120 80" aria-hidden="true"><rect x="6" y="16" width="108" height="48" rx="12" fill="#CAF0F8" stroke="#0077B6"/><text x="60" y="48" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="24" fill="#03045E">( ( ) )</text></svg></div></div>
+  <div class="cards"><article class="card  reveal"><span class="tag">Contoh A</span><h3>Struktur bahasa pemrograman</h3><code class="fx">if (x &gt; 10) { ... }</code><p>Grammar mendefinisikan bentuk pernyataan if, kondisi, dan blok. Parser pada compiler memeriksa apakah susunan token sah.</p></article>
+<article class="card  reveal"><span class="tag">Contoh B</span><h3>Pengecekan tanda kurung</h3><code class="fx">((a + b) * (c + d))</code><p>PDA mem-push setiap kurung buka dan mem-pop saat kurung tutup yang sesuai dibaca.</p></article>
+<article class="card  reveal"><span class="tag">Contoh C</span><h3>Struktur HTML dan XML</h3><code class="fx">&lt;div&gt;&lt;section&gt;&lt;p&gt;…&lt;/p&gt;&lt;/section&gt;&lt;/div&gt;</code><p>Elemen bersarang dapat dideskripsikan grammar, tetapi validasi menyeluruh juga butuh aturan tambahan seperti skema.</p></article>
+<article class="card  reveal"><span class="tag">Contoh D</span><h3>Ekspresi matematika</h3><code class="fx">(a + b) × (c − d)</code><p>Grammar yang memperhatikan prioritas dan asosiativitas operator membantu parser membangun struktur yang tepat.</p></article>
+<article class="card wide hl reveal"><span class="tag">Lanjut</span><h3>Pemanfaatan teori bahasa formal dan automata</h3><p>Lihat bagaimana konsep-konsep ini dipakai di compiler, regex, NLP, dan pemodelan sistem.</p><a class="btn" href="pemanfaatan.html">Buka halaman berikutnya</a></article>
+</div>
+</div></section>
+
+</main>
+<footer id="referensi"><div class="wrap foot">
+  <div><h3>Daftar Pustaka</h3>
+    <p>Chomsky, N. (1959). On certain formal properties of grammars. <i>Information and Control</i>, 2(2), 137–167. <a href="https://doi.org/10.1016/S0019-9958(59)90362-6" target="_blank" rel="noopener">https://doi.org/10.1016/S0019-9958(59)90362-6</a></p>
+    <p>Hopcroft, J. E., Motwani, R., &amp; Ullman, J. D. (2006). <i>Introduction to automata theory, languages, and computation</i> (3rd ed.). Pearson.</p>
+    <p>Linz, P. (2017). <i>An introduction to formal languages and automata</i> (6th ed.). Jones &amp; Bartlett Learning.</p>
+    <p>Sipser, M. (2013). <i>Introduction to the theory of computation</i> (3rd ed.). Cengage Learning.</p>
+    <p>Turing, A. M. (1950). Computing Machinery and Intelligence. <i>Mind</i>, 59(236), 433–460.</p>
+    <p>Weizenbaum, J. (1966). ELIZA: A Computer Program for the Study of Natural Language Communication between Man and Machine. <i>Communications of the ACM</i>, 9(1), 36–45.</p></div>
+  <div><h3>Dibuat oleh</h3>
+    <p>Nama: <b>Mozes Javier Popang</b></p><p>NIM: <code>D121251086</code></p><p>Program Studi: Teknik Informatika</p><p>Universitas: Universitas Hasanuddin</p></div>
+</div><p class="wrap copy">Mesin Turing • Teori Bahasa dan Otomata • 2026</p></footer>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pemanfaatan Teori Bahasa Formal dan Automata</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<header class="nav" id="nav"><div class="nav-in">
+  <a class="brand" href="index.html">Mesin Turing</a>
+  <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false"><span></span><span></span></button>
+  <nav aria-label="Utama" class="links" id="links"><a href="index.html">Beranda</a><a href="#penting">Pentingnya</a><a href="#penerapan">Penerapan</a><a href="#hubungan">Hubungan</a><a href="#batasan">Batasan</a><a href="context-free.html">Context-Free</a></nav>
+</div></header>
+<main id="top">
+<section class="hero"><div class="wrap hero-grid" id="heroIn">
+  <div>
+    <span class="pill">Teori Bahasa dan Otomata</span>
+    <h1>Pemanfaatan Teori Bahasa dan Automata</h1>
+    <p class="sub">Dari compiler sampai pemodelan sistem: di mana konsep bahasa formal dan automata dipakai.</p>
+    <p class="by">Disusun oleh :<br><b>Mozes Javier Popang (D121251086)</b></p>
+  </div>
+  <svg class="hero-art" viewBox="0 0 360 200" role="img" aria-label="Tahapan compiler: lexical, syntax, semantic, code generation"><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#90E0EF"/></marker></defs>
+<g fill="rgba(202,240,248,.08)" stroke="#90E0EF" stroke-width="1.5"><rect x="80" y="8" width="200" height="34" rx="10"/><rect x="80" y="58" width="200" height="34" rx="10"/><rect x="80" y="108" width="200" height="34" rx="10"/><rect x="80" y="158" width="200" height="34" rx="10"/></g>
+<g stroke="#90E0EF" stroke-width="1.5" marker-end="url(#ar)"><path d="M180 42V56" marker-end="url(#ar)"/><path d="M180 92V106" marker-end="url(#ar)"/><path d="M180 142V156" marker-end="url(#ar)"/></g>
+<g font-family="Inter,sans-serif" font-size="14" fill="#CAF0F8" text-anchor="middle"><text x="180" y="30">Lexical analysis</text><text x="180" y="80">Syntax analysis</text><text x="180" y="130">Semantic analysis</text><text x="180" y="180">Code generation</text></g></svg>
+</div></section>
+<section id="penting"><div class="wrap">
+  <div class="side"><span class="badge">Bagian 1</span><h2>Mengapa konsep ini penting?</h2><div class="side-body"><div class="txt"><p>Teori bahasa formal dan automata bukan sekadar konsep abstrak. Keduanya menjadi dasar bagaimana komputer mengenali pola, memproses instruksi, dan mengendalikan perubahan kondisi sistem. Teori bahasa mendefinisikan bahasa lewat aturan, sedangkan teori automata mempelajari mesin abstrak yang mengenalinya.</p></div><svg class="deco" viewBox="0 0 120 80" aria-hidden="true"><circle cx="60" cy="40" r="30" fill="#CAF0F8" stroke="#0077B6"/><text x="60" y="51" text-anchor="middle" font-family="Inter,sans-serif" font-size="30" fill="#03045E">Σ</text></svg></div></div>
+  <div class="cards"><article class="card wide reveal"><span class="tag">Manfaat</span><h3>Lima peran utama</h3><div class="mini"><div><b>Aturan bahasa</b>Menentukan simbol dan struktur yang diperbolehkan.</div><div><b>Pengenalan pola</b>Memeriksa apakah string termasuk bahasa tertentu.</div><div><b>Pemrosesan instruksi</b>Menganalisis struktur masukan.</div><div><b>Pemodelan perilaku</b>Menggambarkan perubahan state sistem.</div><div><b>Verifikasi</b>Memeriksa kesesuaian sistem dengan spesifikasi.</div></div></article>
+</div>
+</div></section>
+<section id="penerapan"><div class="wrap">
+  <div class="side"><span class="badge">Bagian 2</span><h2>Penerapan dalam teknologi informasi</h2><div class="side-body"><div class="txt"><p>Konsep bahasa formal dan automata hadir di banyak perangkat lunak yang kita pakai setiap hari.</p></div><svg class="deco" viewBox="0 0 120 80" aria-hidden="true"><defs><marker id="m5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0077B6"/></marker></defs><g fill="#CAF0F8" stroke="#0077B6"><rect x="2" y="26" width="32" height="28" rx="6"/><rect x="44" y="26" width="32" height="28" rx="6"/><rect x="86" y="26" width="32" height="28" rx="6"/></g><g stroke="#0077B6" fill="none"><path d="M34 40H44" marker-end="url(#m5)"/><path d="M76 40H86" marker-end="url(#m5)"/></g><g font-family="Inter,sans-serif" font-size="8" fill="#03045E" text-anchor="middle"><text x="18" y="44">Token</text><text x="60" y="44">Parse</text><text x="102" y="44">Kode</text></g></svg></div></div>
+  <div class="cards"><article class="card wide reveal"><span class="tag">A</span><h3>Compiler dan interpreter</h3><p>Keduanya menganalisis struktur kode. Finite Automaton dipakai mengenali token, sedangkan CFG dan algoritma parsing menganalisis sintaks. Contoh kode: <code>int umur = 19;</code></p><div class="scrollx"><table class="cmp"><thead><tr><th>Tahap</th><th>Peran</th><th>Contoh</th></tr></thead><tbody><tr><td>Lexical Analysis</td><td>Mengelompokkan karakter menjadi token</td><td>int, umur, =, 19, ;</td></tr><tr><td>Syntax Analysis</td><td>Memeriksa susunan token berdasarkan grammar</td><td>Apakah deklarasi sesuai sintaks?</td></tr><tr><td>Semantic Analysis</td><td>Memeriksa konsistensi makna</td><td>Apakah tipe nilai sesuai tipe variabel?</td></tr><tr><td>Code Generation</td><td>Membentuk representasi perantara atau kode target</td><td>Instruksi tahap berikutnya</td></tr></tbody></table></div></article>
+<article class="card  reveal"><span class="tag">B</span><h3>Pengembangan bahasa pemrograman</h3><p>Setiap bahasa punya grammar berbeda: Java memakai <code>System.out.println("Hello");</code>, Python memakai <code>print("Hello")</code>. Grammar yang jelas membuat compiler memproses kode secara konsisten.</p></article>
+<article class="card  reveal"><span class="tag">C</span><h3>Regex dan validasi input</h3><p>Regex mendefinisikan pola teks dan berkaitan dengan Finite Automaton. Contoh pola kode mahasiswa: </p><code class="fx">^D121[0-9]{4}$</code><p>D1212025 sesuai pola, sedangkan D121ABC1 tidak karena mengandung huruf.</p></article>
+<article class="card  reveal"><span class="tag">D</span><h3>Natural Language Processing</h3><p>Grammar dan parsing membantu menganalisis struktur kalimat, misalnya untuk pemeriksa tata bahasa dan sebagian chatbot. Namun bahasa manusia penuh ambiguitas, sehingga NLP modern juga memakai statistik, machine learning, dan deep learning.</p></article>
+<article class="card  reveal"><span class="tag">E</span><h3>Pemodelan sistem dan protokol</h3><p>Automata memodelkan sistem sebagai state dan transisi. Contohnya alur login: </p><code class="fx">Belum login → Menunggu kredensial → Berhasil / Gagal</code><p>Model serupa dipakai pada protokol komunikasi, transaksi, dan kontrol perangkat.</p></article>
+<article class="card  reveal"><span class="tag">F</span><h3>Perancangan dan pengujian perangkat lunak</h3><p>Model automata membantu menggambarkan perubahan status dan menguji skenario, misalnya pesanan tidak boleh dikirim sebelum pembayaran berhasil. Ini berkaitan dengan <i>formal verification</i>, meski sistem nyata butuh teknik dan alat tambahan.</p></article>
+</div>
+</div></section>
+<section id="hubungan"><div class="wrap">
+  <div class="side"><span class="badge">Bagian 3</span><h2>Hubungan model automata dan penerapannya</h2><div class="side-body"><div class="txt"><p>Setiap model punya kemampuan dan batasan sendiri, sehingga pemilihannya harus sesuai karakter masalah.</p></div><svg class="deco" viewBox="0 0 120 80" aria-hidden="true"><rect x="10" y="10" width="100" height="60" rx="6" fill="#CAF0F8" stroke="#0077B6"/><path d="M10 30H110M10 50H110M45 10V70" stroke="#0077B6" fill="none"/><rect x="10" y="10" width="100" height="20" rx="6" fill="#00B4D8" stroke="#0077B6"/></svg></div></div>
+  <div class="cards"><article class="card wide reveal"><span class="tag">Ringkasan</span><h3>Konsep, fungsi, dan contoh</h3><div class="scrollx"><table class="cmp"><thead><tr><th>Konsep</th><th>Fungsi utama</th><th>Contoh penerapan</th></tr></thead><tbody><tr><td>Finite Automaton</td><td>Mengenali pola dengan memori terbatas</td><td>Token, pola teks, validasi format</td></tr><tr><td>Regular Grammar</td><td>Mendefinisikan bahasa regular</td><td>Pola token dan string sederhana</td></tr><tr><td>Context-Free Grammar</td><td>Mendefinisikan struktur bersarang</td><td>Sintaks ekspresi dan bahasa pemrograman</td></tr><tr><td>Pushdown Automaton</td><td>Mengenali CFL dengan stack</td><td>Pencocokan tanda kurung</td></tr><tr><td>Turing Machine</td><td>Memodelkan komputasi umum</td><td>Komputabilitas dan batas komputasi</td></tr><tr><td>Finite State Machine</td><td>Memodelkan state dan transisi sistem</td><td>Login, transaksi, kontrol perangkat, protokol</td></tr></tbody></table></div></article>
+</div>
+</div></section>
+<section id="batasan"><div class="wrap">
+  <div class="side"><span class="badge">Bagian 4</span><h2>Batasan dan tantangan</h2><div class="side-body"><div class="txt"><p>Tidak ada satu model yang cocok untuk semua masalah. Mengenali batasannya membantu memilih alat yang tepat.</p></div><svg class="deco" viewBox="0 0 120 80" aria-hidden="true"><polygon points="60,8 102,70 18,70" fill="#00B4D8" stroke="#03045E" stroke-linejoin="round"/><text x="60" y="62" text-anchor="middle" font-family="Inter,sans-serif" font-size="30" font-weight="700" fill="#03045E">!</text></svg></div></div>
+  <div class="cards"><article class="card  reveal"><span class="tag">Batasan 1</span><h3>Finite Automaton</h3><p>Tidak punya memori yang tumbuh sesuai input, sehingga tidak bisa mengenali aⁿbⁿ.</p></article>
+<article class="card  reveal"><span class="tag">Batasan 2</span><h3>Context-Free Grammar</h3><p>Tidak mampu mendeskripsikan semua ketergantungan. Bahasa aⁿbⁿcⁿ bukan CFL karena jumlah a, b, dan c harus sama sekaligus.</p></article>
+<article class="card  reveal"><span class="tag">Batasan 3</span><h3>Sintaks bukan makna</h3><p>Grammar memeriksa struktur, bukan makna. "Batu sedang memakan komputer" tersusun wajar, tetapi maknanya tidak.</p></article>
+<article class="card  reveal"><span class="tag">Batasan 4</span><h3>Sistem nyata lebih kompleks</h3><p>Aplikasi modern melibatkan aturan bisnis, keamanan, jaringan, dan data, sehingga automata perlu dikombinasikan dengan algoritma dan rekayasa perangkat lunak.</p></article>
+<article class="card wide hl reveal"><span class="tag">Cara berpikir kritis</span><h3>Pilih kemampuan minimum yang cukup</h3><p>Pertanyaannya bukan "mesin mana yang paling hebat?", melainkan "kemampuan minimum apa yang dibutuhkan untuk menyelesaikan masalah ini dengan benar?"</p><a class="btn" href="context-free.html">Kembali ke Context-Free Language</a></article>
+</div>
+</div></section>
+
+</main>
+<footer id="referensi"><div class="wrap foot">
+  <div><h3>Daftar Pustaka</h3>
+    <p>Chomsky, N. (1959). On certain formal properties of grammars. <i>Information and Control</i>, 2(2), 137–167. <a href="https://doi.org/10.1016/S0019-9958(59)90362-6" target="_blank" rel="noopener">https://doi.org/10.1016/S0019-9958(59)90362-6</a></p>
+    <p>Hopcroft, J. E., Motwani, R., &amp; Ullman, J. D. (2006). <i>Introduction to automata theory, languages, and computation</i> (3rd ed.). Pearson.</p>
+    <p>Linz, P. (2017). <i>An introduction to formal languages and automata</i> (6th ed.). Jones &amp; Bartlett Learning.</p>
+    <p>Sipser, M. (2013). <i>Introduction to the theory of computation</i> (3rd ed.). Cengage Learning.</p>
+    <p>Turing, A. M. (1950). Computing Machinery and Intelligence. <i>Mind</i>, 59(236), 433–460.</p>
+    <p>Weizenbaum, J. (1966). ELIZA: A Computer Program for the Study of Natural Language Communication between Man and Machine. <i>Communications of the ACM</i>, 9(1), 36–45.</p></div>
+  <div><h3>Dibuat oleh</h3>
+    <p>Nama: <b>Mozes Javier Popang</b></p><p>NIM: <code>D121251086</code></p><p>Program Studi: Teknik Informatika</p><p>Universitas: Universitas Hasanuddin</p></div>
+</div><p class="wrap copy">Mesin Turing • Teori Bahasa dan Otomata • 2026</p></footer>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mesin Turing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<header class="nav" id="nav"><div class="nav-in">
+  <a class="brand" href="#top">Mesin Turing</a>
+  <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false"><span></span><span></span></button>
+  <nav aria-label="Utama" class="links" id="links">
+    <a href="#beranda">Beranda</a><a href="#pengantar">Pengantar</a><a href="#cara-kerja">Cara Kerja</a><a href="#decidable">Decidable vs RE</a><a href="#tes-turing">Tes Turing</a><a href="#kesimpulan">Kesimpulan</a><a href="#video">Video</a><a href="#lanjutan">Lanjutan</a><a href="#referensi">Referensi</a>
+  </nav>
+</div></header>
+<main id="top">
+<section id="beranda" class="hero"><div class="wrap hero-grid" id="heroIn">
+  <div>
+    <span class="pill">Teori Bahasa dan Otomata</span>
+    <h1>Mesin Turing</h1>
+    <p class="sub">Model sederhana yang menjawab pertanyaan besar: apa yang bisa dan tidak bisa dihitung oleh komputer.</p>
+    <p class="by">Disusun oleh :<br><b>Mozes Javier Popang (D121251086)</b></p>
+  </div>
+  <svg class="hero-art" viewBox="0 0 360 200" role="img" aria-label="Pita dengan kepala baca-tulis dan diagram keadaan q0, q1, halt">
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#90E0EF"/></marker></defs>
+    <g fill="none" stroke="#90E0EF" stroke-opacity=".6"><rect x="30" y="10" width="50" height="44"/><rect x="80" y="10" width="50" height="44"/><rect x="130" y="10" width="50" height="44"/><rect x="180" y="10" width="50" height="44"/><rect x="230" y="10" width="50" height="44"/><rect x="280" y="10" width="50" height="44"/></g>
+    <g font-family="ui-monospace,Consolas,monospace" font-size="20" fill="#CAF0F8" text-anchor="middle"><text x="55" y="39">1</text><text x="105" y="39">0</text><text x="155" y="39">1</text><text x="205" y="39">1</text><text x="255" y="39">0</text><text x="305" y="39">_</text></g>
+    <rect class="head" x="277" y="6" width="56" height="52" fill="none" stroke="#00B4D8" stroke-width="3"/>
+    <g fill="none" stroke="#90E0EF" stroke-width="1.5"><circle cx="70" cy="140" r="26"/><circle cx="180" cy="140" r="26"/><circle cx="290" cy="140" r="26"/><circle cx="290" cy="140" r="20"/>
+      <path d="M96 140H152" marker-end="url(#ar)"/><path d="M206 140H262" marker-end="url(#ar)"/><path d="M58 115C50 85 90 85 82 115" marker-end="url(#ar)"/></g>
+    <g font-family="Inter,sans-serif" font-size="12" fill="#CAF0F8" text-anchor="middle"><text x="70" y="144">q0</text><text x="180" y="144">q1</text><text x="290" y="144">halt</text><text x="124" y="132">_ / L</text><text x="234" y="132">1 / 0</text><text x="70" y="80">0,1 / R</text></g>
+  </svg>
+</div></section>
+
+<section id="pengantar"><div class="wrap split">
+  <div class="side"><span class="badge">Bagian 1</span><h2>Apa itu Mesin Turing? Mengapa penting di bidang IT?</h2><div class="side-body"><div class="txt"><p>Mesin Turing adalah sebuah model matematika yang menggambarkan bagaimana suatu mesin dapat melakukan proses komputasi atau perhitungan berdasarkan aturan-aturan tertentu. Konsep ini diperkenalkan oleh seorang matematikawan dan ilmuwan komputer asal Inggris bernama Alan Turing pada tahun 1936.</p></div><svg class="deco" viewBox="0 0 120 80" aria-hidden="true"><g fill="#CAF0F8" stroke="#0077B6"><rect x="4" y="28" width="26" height="26"/><rect x="30" y="28" width="26" height="26"/><rect x="56" y="28" width="26" height="26"/><rect x="82" y="28" width="26" height="26"/></g><g font-family="ui-monospace,Consolas,monospace" font-size="14" fill="#03045E" text-anchor="middle"><text x="17" y="46">1</text><text x="43" y="46">0</text><text x="69" y="46">1</text><text x="95" y="46">1</text></g><polygon points="62,8 76,8 69,22" fill="#03045E"/></svg></div></div>
+  <div class="cards">
+    <article class="card wide reveal"><span class="tag">Gambaran sederhana</span><h3>Komputer teoretis</h3><p>Secara sederhana, Mesin Turing dapat dibayangkan sebagai komputer teoretis dengan tiga bagian utama:</p><div class="mini"><div><b>Pita (tape)</b>Menyimpan informasi.</div><div><b>Kepala baca/tulis</b>Membaca dan mengubah informasi pada pita.</div><div><b>Aturan</b>Menentukan tindakan mesin berdasarkan simbol yang sedang dibaca.</div></div></article>
+    <article class="card reveal"><span class="tag">Peran 1</span><h3>Mendefinisikan "dapat dihitung"</h3><p>Masalah dianggap dapat dihitung jika ada Mesin Turing yang menyelesaikannya. Tesis Church–Turing menyatakan definisi ini mencakup semua algoritma nyata.</p></article>
+    <article class="card reveal"><span class="tag">Peran 2</span><h3>Fondasi ilmu komputer</h3><p>Teori komputasi, bahasa pemrograman, dan compiler berakar pada model ini.</p></article>
+    <article class="card reveal"><span class="tag">Peran 3</span><h3>Cikal bakal komputer umum</h3><p>Universal Turing Machine dapat menjalankan aturan mesin lain, gagasan di balik program yang tersimpan di memori.</p></article>
+    <article class="card reveal"><span class="tag">Peran 4</span><h3>Dasar teori kompleksitas</h3><p>Menghitung langkah dan sel pita mengukur waktu dan memori, dari sinilah kelas P dan NP lahir.</p></article>
+  </div>
+</div></section>
+
+<section id="cara-kerja"><div class="wrap split">
+  <div class="side"><span class="badge">Bagian 2</span><h2>Bagaimana Mesin Turing Bekerja?</h2><div class="side-body"><div class="txt"><p>Mesin Turing bekerja dengan cara membaca simbol yang terdapat pada pita (tape), kemudian melakukan tindakan berdasarkan aturan yang telah ditentukan. Tindakan tersebut dapat berupa mengubah simbol, menggerakkan kepala pembaca ke kiri atau kanan, serta berpindah ke keadaan (state) yang berbeda.</p><p>Proses ini dilakukan secara berulang sampai mesin mencapai kondisi berhenti (halt).</p></div><svg class="deco" viewBox="0 0 120 80" aria-hidden="true"><defs><marker id="m2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0077B6"/></marker></defs><g fill="#CAF0F8" stroke="#0077B6"><rect x="4" y="6" width="44" height="22" rx="6"/><rect x="72" y="6" width="44" height="22" rx="6"/><rect x="72" y="52" width="44" height="22" rx="6"/><rect x="4" y="52" width="44" height="22" rx="6"/></g><g fill="none" stroke="#0077B6" stroke-width="1.5"><path d="M48 17H72" marker-end="url(#m2)"/><path d="M94 28V52" marker-end="url(#m2)"/><path d="M72 63H48" marker-end="url(#m2)"/><path d="M26 52V28" marker-end="url(#m2)"/></g><g font-family="Inter,sans-serif" font-size="10" fill="#03045E" text-anchor="middle"><text x="26" y="21">Baca</text><text x="94" y="21">Tulis</text><text x="94" y="67">Geser</text><text x="26" y="67">State</text></g></svg></div></div>
+  <div class="cards">
+    <article class="card reveal"><span class="tag">Komponen 1</span><h3>Pita (tape)</h3><p>Deretan sel tak terbatas, masing-masing menyimpan satu simbol.</p></article>
+    <article class="card reveal"><span class="tag">Komponen 2</span><h3>Kepala baca-tulis</h3><p>Berada di satu sel, membaca atau menulis simbol di sana, lalu bergeser.</p></article>
+    <article class="card reveal"><span class="tag">Komponen 3</span><h3>Register keadaan</h3><p>Menyimpan keadaan mesin saat ini, mulai dari keadaan awal hingga keadaan akhir.</p></article>
+    <article class="card reveal"><span class="tag">Komponen 4</span><h3>Fungsi transisi</h3><p>Tabel aturan yang menentukan langkah berikutnya berdasarkan keadaan dan simbol yang dibaca.</p></article>
+    <article class="card wide hl reveal"><span class="tag">Siklus</span><h3>Baca, tulis, geser, ganti keadaan</h3><p>Setiap langkah mengulang urutan yang sama: baca simbol, tulis simbol, geser kepala ke kiri atau kanan, lalu ganti keadaan. Mesin berhenti saat mencapai keadaan akhir.</p></article>
+    <article class="card wide sim reveal" id="sim"><span class="tag">Simulator</span><h3>Penambah bilangan biner</h3>
+      <p>Program ini menambah 1 pada <b>1011</b> (11) sehingga hasilnya <b>1100</b> (12). Baris aturan yang dipakai menyala di tabel.</p>
+      <div class="tape-view"><div class="tape" id="tape"></div><div class="ptr" aria-hidden="true"></div></div>
+      <p class="status" aria-live="polite">Keadaan: <b id="state">kanan</b> <span id="halt"></span></p>
+      <table class="rules" id="rules"><thead><tr><th>Keadaan</th><th>Baca</th><th>Tulis</th><th>Gerak</th><th>Lanjut</th></tr></thead><tbody></tbody></table>
+      <div class="ctrl"><button id="step">Langkah</button><button id="run">Jalankan</button><button id="reset">Reset</button>
+        <label>Kecepatan <input type="range" id="speed" min="1" max="10" value="5" aria-label="Kecepatan"></label></div>
+    </article>
+  </div>
+</div></section>
+
+<section id="decidable"><div class="wrap split">
+  <div class="side"><span class="badge">Bagian 3</span><h2>Apa Perbedaan Decidable dan Recognizable (Recursively Enumerable)?</h2><div class="side-body"><div class="txt"><p>Tidak semua masalah bisa dijawab dengan tuntas.</p></div><svg class="deco" viewBox="0 0 120 80" aria-hidden="true"><defs><marker id="m3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0077B6"/></marker></defs><path d="M6 36H50" stroke="#0077B6" stroke-width="1.5" fill="none" marker-end="url(#m3)"/><rect x="52" y="24" width="24" height="24" fill="#03045E"/><circle cx="100" cy="36" r="14" fill="none" stroke="#00B4D8" stroke-width="2" stroke-dasharray="60 28"/><polygon points="98,18 106,22 98,26" fill="#00B4D8"/><g font-family="Inter,sans-serif" font-size="10" fill="#03045E" text-anchor="middle"><text x="64" y="64">halt</text><text x="100" y="64">loop</text></g></svg></div></div>
+  <div class="cards">
+    <article class="card reveal"><span class="tag">A</span><h3>Decidable (Recursive)</h3>
+      <p>Decidable adalah kondisi ketika suatu bahasa atau permasalahan dapat diputuskan oleh Mesin Turing dengan hasil yang pasti, baik diterima (accept) maupun ditolak (reject).</p>
+      <p>Artinya, untuk setiap input yang diberikan, Mesin Turing harus selalu berhenti setelah sejumlah langkah tertentu. Mesin tidak boleh berjalan terus-menerus tanpa akhir.</p></article>
+    <article class="card reveal"><span class="tag">B</span><h3>Recognizable (Recursively Enumerable)</h3>
+      <p>Recognizable adalah kondisi ketika suatu bahasa dapat dikenali oleh Mesin Turing, tetapi mesin tidak harus berhenti untuk semua jenis input.</p>
+      <p>Artinya, jika input termasuk dalam bahasa yang dikenali, mesin pasti akan berhenti dan memberikan hasil diterima (accept). Namun, jika input tidak termasuk dalam bahasa tersebut, mesin dapat memberikan hasil ditolak (reject) atau terus berjalan tanpa berhenti (loop).</p></article>
+    <article class="card wide table reveal"><table class="cmp"><thead><tr><th>Aspek</th><th>Decidable</th><th>Recognizable</th></tr></thead><tbody>
+      <tr><td>Definisi</td><td>Selalu berhenti, terima atau tolak</td><td>Menerima semua string dalam bahasa</td></tr>
+      <tr><td>Input "ya"</td><td>Berhenti dan menerima</td><td>Berhenti dan menerima</td></tr>
+      <tr><td>Input "tidak"</td><td>Berhenti dan menolak</td><td>Menolak atau loop selamanya</td></tr>
+      <tr><td>Bisa loop selamanya?</td><td>Tidak pernah</td><td>Ya, pada input "tidak"</td></tr>
+      <tr><td>Contoh</td><td>Apakah bilangan ini genap?</td><td>Halting Problem</td></tr></tbody></table></article>
+    <article class="card wide hl reveal"><span class="tag">Hubungan</span><h3>Halting Problem</h3>
+      <svg class="venn" viewBox="0 0 300 300" role="img" aria-label="Decidable di dalam recognizable, di dalam semua bahasa">
+        <circle cx="150" cy="150" r="140" fill="#CAF0F8" stroke="#0077B6"/><circle cx="150" cy="185" r="100" fill="#90E0EF" stroke="#03045E"/><circle cx="150" cy="220" r="55" fill="#00B4D8" stroke="#03045E"/>
+        <g font-family="Inter,sans-serif" font-size="12" fill="#03045E" text-anchor="middle"><text x="150" y="30">Semua bahasa</text><text x="150" y="112">Recognizable</text><text x="150" y="225">Decidable</text></g>
+      </svg>
+      <p>Setiap bahasa decidable pasti recognizable, tetapi tidak sebaliknya. Contohnya <b>Halting Problem</b> (apakah sebuah program akan berhenti?): recognizable karena kita bisa menjalankan programnya dan menunggu, tetapi tidak decidable karena tidak ada mesin yang selalu bisa memastikan jawaban "tidak".</p></article>
+  </div>
+</div></section>
+
+<section id="tes-turing"><div class="wrap split">
+  <div class="side"><span class="badge">Bagian 4</span><h2>Apa itu Tes Turing?</h2><div class="side-body"><div class="txt"><p>Tes Turing adalah sebuah metode pengujian yang digunakan untuk menilai apakah sebuah mesin atau komputer mampu menunjukkan perilaku percakapan yang menyerupai manusia, sehingga seseorang tidak dapat dengan mudah membedakan apakah ia sedang berkomunikasi dengan manusia atau mesin.</p></div><svg class="deco" viewBox="0 0 120 80" aria-hidden="true"><rect x="4" y="6" width="62" height="28" rx="10" fill="#CAF0F8" stroke="#0077B6"/><polygon points="14,34 24,34 16,44" fill="#CAF0F8" stroke="#0077B6"/><rect x="54" y="42" width="62" height="28" rx="10" fill="#00B4D8"/><polygon points="96,70 106,70 104,78" fill="#00B4D8"/><g font-family="Inter,sans-serif" font-size="11" fill="#03045E" text-anchor="middle"><text x="35" y="24">Halo?</text><text x="85" y="60">Hai!</text></g></svg></div></div>
+  <div class="cards">
+    <article class="card wide reveal"><span class="tag">Permainan peniruan</span><h3>The Imitation Game</h3>
+      <p>Alan Turing mengusulkannya dalam makalah "Computing Machinery and Intelligence" (1950). Seorang juri mengobrol lewat teks dengan dua pihak tanpa tahu mana manusia dan mana mesin. Jika juri tidak bisa membedakannya secara konsisten, mesin dianggap menunjukkan perilaku cerdas.</p></article>
+    <article class="card wide reveal"><span class="tag">Ilustrasi</span><h3>Juri, manusia, dan mesin</h3>
+      <svg class="judge" viewBox="0 0 400 120" role="img" aria-label="Juri berbicara dengan manusia dan mesin">
+        <g fill="#CAF0F8" stroke="#03045E"><rect x="5" y="40" width="90" height="40"/><rect x="290" y="5" width="105" height="40"/><rect x="290" y="75" width="105" height="40"/></g><path d="M95 60L290 25M95 60L290 95" stroke="#0077B6" stroke-dasharray="4 4"/>
+        <g font-family="Inter,sans-serif" font-size="13" fill="#03045E" text-anchor="middle"><text x="50" y="65">Juri</text><text x="342" y="30">Manusia</text><text x="342" y="100">Mesin</text></g>
+      </svg></article>
+    <article class="card wide hl reveal"><span class="tag">Jangan tertukar</span><h3>Mesin Turing ≠ Tes Turing</h3>
+      <p>Mesin Turing adalah model komputasi untuk menentukan apa yang bisa dihitung. Tes Turing adalah uji kecerdasan mesin untuk menilai apakah mesin tampak berpikir seperti manusia.</p></article>
+  </div>
+</div></section>
+
+<section id="kesimpulan"><div class="wrap">
+  <div class="side"><span class="badge">Bagian 5</span><h2>Kesimpulan</h2></div>
+  <div class="cards"><article class="card wide hl reveal"><span class="tag">Ringkasan</span>
+    <p>Mesin Turing merupakan konsep dasar dalam ilmu komputer yang menjelaskan bagaimana sebuah mesin melakukan proses komputasi melalui pembacaan, pemrosesan, dan perubahan informasi berdasarkan aturan tertentu. Konsep ini menjadi landasan untuk memahami cara kerja algoritma serta batas kemampuan komputer dalam menyelesaikan suatu permasalahan.</p>
+    <p>Dalam teori komputasi, terdapat konsep Decidable dan Recognizable yang membedakan kemampuan mesin dalam memberikan keputusan terhadap suatu input. Selain itu, Turing Test menjadi konsep penting dalam perkembangan Artificial Intelligence (AI), yaitu untuk menguji kemampuan mesin dalam meniru komunikasi manusia.</p>
+    <p>Secara keseluruhan, konsep-konsep tersebut berperan penting dalam perkembangan dunia IT, khususnya dalam bidang algoritma, teori komputasi, bahasa pemrograman, dan kecerdasan buatan.</p></article></div>
+</div></section>
+
+<section id="video"><div class="wrap split">
+  <div class="side"><span class="badge">Bagian 6</span><h2>Video penjelasan</h2><p>Ringkasan seluruh materi dalam bentuk video.</p></div>
+  <div class="cards"><div class="card wide dark reveal">
+    <!-- Video diputar dari Google Drive (pratinjau tersemat). Agar bisa diputar semua orang, atur akses file Drive ke "Siapa saja yang memiliki link". -->
+    <div class="video"><iframe src="https://drive.google.com/file/d/16a2_44nfEltkv9Jxz_sGWsnYeQz4TP39/preview" title="Video penjelasan Mesin Turing" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+    <a class="btn" href="https://drive.google.com/file/d/16a2_44nfEltkv9Jxz_sGWsnYeQz4TP39/view?usp=sharing" target="_blank" rel="noopener">Buka di Google Drive</a></div></div>
+</div></section>
+<section id="lanjutan"><div class="wrap">
+  <div class="side"><span class="badge">Materi lanjutan</span><h2>Pelajari lebih lanjut</h2></div>
+  <div class="cards">
+    <a class="card reveal" href="context-free.html"><span class="tag">Halaman 2</span><h3>Context-Free Language</h3><p>Pengertian, alasan, grammar, dan Pushdown Automaton beserta contohnya.</p><span class="go">Buka halaman →</span></a>
+    <a class="card reveal" href="pemanfaatan.html"><span class="tag">Halaman 3</span><h3>Pemanfaatan Teori Bahasa dan Automata</h3><p>Penerapan di compiler, regex, NLP, dan pemodelan sistem.</p><span class="go">Buka halaman →</span></a>
+  </div>
+</div></section>
+</main>
+<footer id="referensi"><div class="wrap foot">
+  <div><h3>Daftar Pustaka</h3>
+    <p>Chomsky, N. (1959). On certain formal properties of grammars. <i>Information and Control</i>, 2(2), 137–167. <a href="https://doi.org/10.1016/S0019-9958(59)90362-6" target="_blank" rel="noopener">https://doi.org/10.1016/S0019-9958(59)90362-6</a></p>
+    <p>Hopcroft, J. E., Motwani, R., &amp; Ullman, J. D. (2006). <i>Introduction to automata theory, languages, and computation</i> (3rd ed.). Pearson.</p>
+    <p>Linz, P. (2017). <i>An introduction to formal languages and automata</i> (6th ed.). Jones &amp; Bartlett Learning.</p>
+    <p>Sipser, M. (2013). <i>Introduction to the theory of computation</i> (3rd ed.). Cengage Learning.</p>
+    <p>Turing, A. M. (1950). Computing Machinery and Intelligence. <i>Mind</i>, 59(236), 433–460.</p>
+    <p>Weizenbaum, J. (1966). ELIZA: A Computer Program for the Study of Natural Language Communication between Man and Machine. <i>Communications of the ACM</i>, 9(1), 36–45.</p></div>
+  <div><h3>Dibuat oleh</h3>
+    <p>Nama: <b>Mozes Javier Popang</b></p><p>NIM: <code>D121251086</code></p><p>Program Studi: Teknik Informatika</p><p>Universitas: Universitas Hasanuddin</p></div>
+</div><p class="wrap copy">Mesin Turing • Teori Bahasa dan Otomata • 2026</p></footer>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
